@@ -1,0 +1,11 @@
+{% extends 'layout.html' %}
+{% block title %}หน้าผู้ใช้งาน{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+  <h1>ยินดีต้อนรับ, {{ current_user.username }}!</h1>
+  <hr>
+  <a href="{{ url_for('menu.index') }}" class="btn btn-outline-secondary">เมนูของฉัน</a>
+  <a href="{{ url_for('menu.new_food') }}" class="btn btn-outline-secondary">เพิ่มเมนูใหม่</a>
+</div>
+{% endblock %}

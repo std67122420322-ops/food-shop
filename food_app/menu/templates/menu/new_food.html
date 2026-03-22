@@ -1,0 +1,55 @@
+{% extends 'layout.html' %}
+{% block title %}เพิ่มเมนูใหม่{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width:600px;">
+  <h1>➕ เพิ่มเมนูใหม่</h1>
+  <hr>
+  <div class="card shadow-sm">
+    <div class="card-header bg-danger text-white">
+      <h5 class="mb-0">กรอกข้อมูลเมนูอาหาร</h5>
+    </div>
+    <div class="card-body">
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label fw-bold">ชื่อเมนู</label>
+          <input name="name" type="text" class="form-control" placeholder="เช่น ข้าวผัดกระเพรา" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">ราคา (บาท)</label>
+          <div class="input-group">
+            <span class="input-group-text">฿</span>
+            <input name="price" type="number" step="0.01" min="0" class="form-control" placeholder="60" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">คำอธิบาย</label>
+          <textarea name="description" class="form-control" rows="3" placeholder="อธิบายเมนูอาหาร..."></textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">ลิงก์รูปภาพ</label>
+          <input name="img_url" type="url" class="form-control" placeholder="https://..." required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">หมวดหมู่</label>
+          <select name="categories" class="form-select" multiple>
+            {% for category in categories %}
+              <option value="{{ category.id }}">{{ category.name }}</option>
+            {% endfor %}
+          </select>
+          <div class="form-text">กด Ctrl เพื่อเลือกหลายหมวดหมู่</div>
+        </div>
+        <div class="mb-3">
+          <div class="form-check">
+            <input name="is_available" type="checkbox" class="form-check-input" id="is_available" checked>
+            <label class="form-check-label fw-bold" for="is_available">พร้อมให้บริการ</label>
+          </div>
+        </div>
+        <hr>
+        <button type="submit" class="btn btn-danger">เพิ่มเมนู</button>
+        <a href="{{ url_for('menu.index') }}" class="btn btn-outline-secondary">ยกเลิก</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

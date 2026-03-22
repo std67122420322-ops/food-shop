@@ -1,0 +1,56 @@
+{% extends 'layout.html' %}
+{% block title %}แก้ไขเมนู{% endblock %}
+
+{% block content %}
+<div class="container mt-4" style="max-width:600px;">
+  <h1>✏️ แก้ไขเมนู</h1>
+  <hr>
+  <div class="card shadow-sm">
+    <div class="card-header bg-danger text-white">
+      <h5 class="mb-0">{{ food.name }}</h5>
+    </div>
+    <div class="card-body">
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label fw-bold">ชื่อเมนู</label>
+          <input name="name" type="text" class="form-control" value="{{ food.name }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">ราคา (บาท)</label>
+          <div class="input-group">
+            <span class="input-group-text">฿</span>
+            <input name="price" type="number" step="0.01" min="0" class="form-control" value="{{ food.price }}" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">คำอธิบาย</label>
+          <textarea name="description" class="form-control" rows="3">{{ food.description }}</textarea>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">ลิงก์รูปภาพ</label>
+          <input name="img_url" type="url" class="form-control" value="{{ food.img_url }}" required>
+        </div>
+        <div class="mb-3">
+          <label class="form-label fw-bold">หมวดหมู่</label>
+          {% set selected_ids = food.categories | map(attribute='id') | list %}
+          <select name="categories" class="form-select" multiple>
+            {% for category in categories %}
+              <option value="{{ category.id }}" {{ 'selected' if category.id in selected_ids }}>{{ category.name }}</option>
+            {% endfor %}
+          </select>
+          <div class="form-text">กด Ctrl เพื่อเลือกหลายหมวดหมู่</div>
+        </div>
+        <div class="mb-3">
+          <div class="form-check">
+            <input name="is_available" type="checkbox" class="form-check-input" id="is_available" {{ 'checked' if food.is_available }}>
+            <label class="form-check-label fw-bold" for="is_available">พร้อมให้บริการ</label>
+          </div>
+        </div>
+        <hr>
+        <button type="submit" class="btn btn-danger">บันทึก</button>
+        <a href="{{ url_for('menu.index') }}" class="btn btn-outline-secondary">ยกเลิก</a>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

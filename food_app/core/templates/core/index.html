@@ -1,0 +1,89 @@
+{% extends 'core/layout.html' %}
+{% block title %}หน้าแรก{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+  <div class="p-4 mb-4 bg-danger text-white rounded shadow-sm">
+    <h1 class="fw-bold">🍜 ยินดีต้อนรับสู่ร้านอาหาร</h1>
+    <p class="mb-0">เลือกเมนูอร่อยๆ ได้เลย!</p>
+  </div>
+
+  <form class="d-flex mb-3" method="get" action="{{ url_for('core.index') }}">
+    <input class="form-control me-2" type="text" name="q" placeholder="🔍 ค้นหาเมนูอาหาร..." value="{{ search if search else '' }}">
+    <button class="btn btn-danger" type="submit">ค้นหา</button>
+  </form>
+
+  <div class="mb-4">
+    <a href="{{ url_for('core.index') }}" 
+       class="btn btn-sm {{ 'btn-danger' if not selected_category else 'btn-outline-danger' }} me-1 mb-1 shadow-sm">
+       ทั้งหมด
+    </a>
+    {% for category in categories %}
+      <a href="{{ url_for('core.index', category=category.id, q=search) }}"
+         class="btn btn-sm {{ 'btn-danger' if selected_category == category.id else 'btn-outline-danger' }} me-1 mb-1 shadow-sm">
+        {{ category.name }}
+      </a>
+    {% endfor %}
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-4 g-4">
+    {% for food in foods.items %}
+      <div class="col">
+        <div class="card h-100 shadow-sm border-0">
+          {# ตรวจสอบชื่อฟิลด์รูปภาพใน Model ของคุณ (img_url หรือ image_url) #}
+          <img src="{{ food.img_url or food.image_url }}" class="card-img-top" alt="{{ food.name }}"
+               style="height:180px; object-fit:cover;"
+               onerror="this.src='https://placehold.co/400x180/dc3545/white?text=🍜'">
+          
+          <div class="card-body">
+            <h5 class="card-title fw-bold text-dark">{{ food.name }}</h5>
+            <p class="card-text text-muted small">
+                {{ food.description[:60] }}{% if food.description|length > 60 %}...{% endif %}
+            </p>
+            {% for category in food.categories %}
+              <span class="badge bg-secondary opacity-75 me-1">{{ category.name }}</span>
+            {% endfor %}
+          </div>
+          
+          <div class="card-footer bg-white border-top-0 d-flex justify-content-between align-items-center pb-3">
+            <span class="fw-bold text-danger fs-5">฿{{ "{:,.0f}".format(food.price) }}</span>
+            <a href="{{ url_for('core.detail', id=food.id) }}" class="btn btn-sm btn-danger rounded-pill px-3">รายละเอียด</a>
+          </div>
+        </div>
+      </div>
+    {% else %}
+      <div class="col-12 text-center py-5">
+        <p class="text-muted fs-5">🍽️ ไม่พบเมนูที่ค้นหา</p>
+        <a href="{{ url_for('core.index') }}" class="btn btn-outline-danger">ดูเมนูทั้งหมด</a>
+      </div>
+    {% endfor %}
+  </div>
+
+  {% if foods.pages > 1 %}
+  <nav class="mt-5">
+    <ul class="pagination justify-content-center shadow-sm">
+      <li class="page-item {{ 'disabled' if not foods.has_prev }}">
+        <a class="page-link text-danger" href="{{ url_for('core.index', page=foods.prev_num, q=search, category=selected_category) }}">ก่อนหน้า</a>
+      </li>
+      
+      {% for p in foods.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+        {% if p %}
+          <li class="page-item {{ 'active' if p == foods.page }}">
+            <a class="page-link {{ 'bg-danger border-danger text-white' if p == foods.page else 'text-danger' }}" 
+               href="{{ url_for('core.index', page=p, q=search, category=selected_category) }}">{{ p }}</a>
+          </li>
+        {% else %}
+          <li class="page-item disabled"><span class="page-link">…</span></li>
+        {% endif %}
+      {% endfor %}
+      
+      <li class="page-item {{ 'disabled' if not foods.has_next }}">
+        <a class="page-link text-danger" href="{{ url_for('core.index', page=foods.next_num, q=search, category=selected_category) }}">ถัดไป</a>
+      </li>
+    </ul>
+  </nav>
+  {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'layout.html' %}
+{% block title %}{{ food.name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a href="{{ url_for('core.index') }}" class="text-danger">หน้าแรก</a></li>
+      <li class="breadcrumb-item active">{{ food.name }}</li>
+    </ol>
+  </nav>
+
+  <div class="row g-4">
+    <div class="col-md-5">
+      <img src="{{ food.img_url }}" class="img-fluid rounded shadow" alt="{{ food.name }}"
+           onerror="this.src='https://placehold.co/600x400/dc3545/white?text=🍜'">
+    </div>
+    <div class="col-md-7">
+      <h1 class="fw-bold">{{ food.name }}</h1>
+
+      <div class="mb-2">
+        {% for category in food.categories %}
+          <span class="badge bg-secondary me-1">{{ category.name }}</span>
+        {% endfor %}
+      </div>
+
+      <h2 class="text-danger fw-bold">฿{{ "%.0f"|format(food.price) }}</h2>
+
+      {% if food.is_available %}
+        <span class="badge bg-success mb-3">✅ พร้อมให้บริการ</span>
+      {% else %}
+        <span class="badge bg-secondary mb-3">❌ ไม่พร้อมให้บริการ</span>
+      {% endif %}
+
+      <p class="lead">{{ food.description }}</p>
+
+      <table class="table table-bordered w-auto">
+        <tr><th>เพิ่มโดย</th><td>{{ food.user.username }}</td></tr>
+        <tr><th>วันที่เพิ่ม</th><td>{{ food.created_at.strftime('%d/%m/%Y') }}</td></tr>
+      </table>
+
+      <a href="{{ url_for('core.index') }}" class="btn btn-outline-danger">← กลับหน้าแรก</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

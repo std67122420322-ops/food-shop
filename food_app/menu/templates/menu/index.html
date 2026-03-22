@@ -1,0 +1,66 @@
+{% extends 'layout.html' %}
+{% block title %}เมนูของฉัน{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>📋 เมนูของฉัน</h1>
+    <a href="{{ url_for('menu.new_food') }}" class="btn btn-danger">➕ เพิ่มเมนูใหม่</a>
+  </div>
+  <hr>
+
+  {% if foods %}
+  <div class="table-responsive">
+    <table class="table table-hover align-middle">
+      <thead class="table-danger">
+        <tr>
+          <th>รูป</th>
+          <th>ชื่อเมนู</th>
+          <th>ราคา</th>
+          <th>หมวดหมู่</th>
+          <th>สถานะ</th>
+          <th>จัดการ</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for food in foods %}
+        <tr>
+          <td>
+            <img src="{{ food.img_url }}" alt="{{ food.name }}" width="60" height="60"
+                 style="object-fit:cover;" class="rounded"
+                 onerror="this.src='https://placehold.co/60x60/dc3545/white?text=🍜'">
+          </td>
+          <td class="fw-bold">{{ food.name }}</td>
+          <td class="text-danger fw-bold">฿{{ "%.0f"|format(food.price) }}</td>
+          <td>
+            {% for category in food.categories %}
+              <span class="badge bg-secondary">{{ category.name }}</span>
+            {% endfor %}
+          </td>
+          <td>
+            {% if food.is_available %}
+              <span class="badge bg-success">พร้อมบริการ</span>
+            {% else %}
+              <span class="badge bg-secondary">ไม่พร้อม</span>
+            {% endif %}
+          </td>
+          <td>
+            <a href="{{ url_for('menu.edit_food', id=food.id) }}" class="btn btn-sm btn-outline-secondary">แก้ไข</a>
+            <form method="post" action="{{ url_for('menu.delete_food', id=food.id) }}" style="display:inline;"
+                  onsubmit="return confirm('ลบเมนู {{ food.name }} ?')">
+              <button type="submit" class="btn btn-sm btn-outline-danger">ลบ</button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <div class="text-center py-5">
+    <p class="text-muted fs-5">🍽️ ยังไม่มีเมนูอาหาร</p>
+    <a href="{{ url_for('menu.new_food') }}" class="btn btn-danger">เพิ่มเมนูแรกของคุณ</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
