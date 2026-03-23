@@ -10,6 +10,18 @@
         <li class="nav-item">
           <a class="nav-link" href="{{ url_for('core.index') }}">🏠 หน้าแรก</a>
         </li>
+        
+        {% if current_user.is_authenticated %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+            🍴 จัดการร้านค้า
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="{{ url_for('menu.index') }}">📋 เมนูของฉัน (แก้ไข/ลบ)</a></li>
+            <li><a class="dropdown-item text-success" href="{{ url_for('menu.add_food') }}">➕ เพิ่มเมนูใหม่</a></li>
+          </ul>
+        </li>
+        {% endif %}
       </ul>
 
       <ul class="navbar-nav">
@@ -18,7 +30,7 @@
             <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
               👤 {{ current_user.username }}
             </a>
-            <ul class="dropdown-menu dropdown-menu-end">
+            <ul class="dropdown-menu dropdown-menu-end shadow">
               <li><a class="dropdown-item" href="{{ url_for('users.profile') }}">โปรไฟล์</a></li>
               <li><hr class="dropdown-divider"></li>
               <li><a class="dropdown-item text-danger" href="{{ url_for('users.logout') }}">ออกจากระบบ</a></li>
@@ -26,7 +38,7 @@
           </li>
         {% else %}
           <li class="nav-item"><a class="nav-link" href="{{ url_for('users.register') }}">สมัครสมาชิก</a></li>
-          <li class="nav-item"><a class="nav-link" href="{{ url_for('users.login') }}">เข้าสู่ระบบ</a></li>
+          <li class="nav-item"><a class="nav-link btn btn-light text-danger ms-lg-2 px-3" href="{{ url_for('users.login') }}">เข้าสู่ระบบ</a></li>
         {% endif %}
       </ul>
     </div>

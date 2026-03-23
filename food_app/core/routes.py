@@ -1,34 +1,33 @@
-from flask import Blueprint, render_template, request, abort
-from food_app.extensions import db
+from flask import Blueprint, render_template, request
 from food_app.models import Food, Category
+from food_app.extensions import db
 
-core_bp = Blueprint('core', __name__)
+core_bp = Blueprint('core', __name__, template_folder='templates')
 
 @core_bp.route('/')
 def index():
-    page = request.args.get('page', default=1, type=int)
+    page = request.args.get('page', 1, type=int)
+    search = request.args.get('q', '')
     category_id = request.args.get('category', type=int)
-    search = request.args.get('q', default='', type=str)
 
-    query = db.select(Food).where(Food.is_available == True)
-
+    
+    query = db.select(Food)    
+    if search:
+        query = query.where(Food.name.icontains(search))
+    
     if category_id:
         query = query.join(Food.categories).where(Category.id == category_id)
-    if search:
-        query = query.where(Food.name.ilike(f'%{search}%'))
-
-    foods = db.paginate(query, per_page=8, page=page)
+    query = query.order_by(Food.created_at.desc())
+    foods = db.paginate(query, page=page, per_page=8, error_out=False)
     categories = db.session.scalars(db.select(Category)).all()
-
+    
     return render_template('core/index.html', 
                            foods=foods, 
-                           categories=categories, 
-                           selected_category=category_id, 
-                           search=search)
+                           search=search, 
+                           selected_category=category_id,
+                           categories=categories)
 
 @core_bp.route('/food/<int:id>')
 def detail(id):
-    food = db.session.get(Food, id)
-    if not food:
-        abort(404)
-    return render_template('core/food_detail.html', food=food)
+    food = db.get_or_404(Food, id)
+    return render_template('core/detail.html', food=food)

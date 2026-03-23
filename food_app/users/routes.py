@@ -3,7 +3,7 @@ from food_app.extensions import db, bcrypt
 from food_app.models import User
 from flask_login import login_user, logout_user, current_user, login_required
 
-# เปลี่ยนชื่อเป็น users_bp
+# กำหนด Blueprint
 users_bp = Blueprint('users', __name__, template_folder='templates')
 
 @users_bp.route('/register', methods=['GET', 'POST'])
@@ -18,11 +18,17 @@ def register():
             flash('รหัสผ่านไม่ตรงกัน!', 'danger')
             return redirect(url_for('users.register'))
 
+        # ตรวจสอบว่ามี Username นี้หรือยัง
+        user_exists = db.session.scalar(db.select(User).where(User.username == username))
+        if user_exists:
+            flash('ชื่อผู้ใช้นี้ถูกใช้งานแล้ว', 'warning')
+            return redirect(url_for('users.register'))
+
         pwd_hash = bcrypt.generate_password_hash(password).decode('utf-8')
         user = User(username=username, email=email, password=pwd_hash)
         db.session.add(user)
         db.session.commit()
-        flash('สมัครสมาชิกสำเร็จ!', 'success')
+        flash('สมัครสมาชิกสำเร็จ! กรุณาเข้าสู่ระบบ', 'success')
         return redirect(url_for('users.login'))
     return render_template('users/register.html', title='สมัครสมาชิก')
 
@@ -42,3 +48,28 @@ def login():
 def logout():
     logout_user()
     return redirect(url_for('core.index'))
+
+# --- ส่วนที่เพิ่มเข้ามาเพื่อแก้ BuildError ---
+
+@users_bp.route('/profile')
+@login_required
+def profile():
+    # ดึงข้อมูล current_user มาแสดงในหน้าโปรไฟล์
+    return render_template('users/profile.html', title='โปรไฟล์ของฉัน', user=current_user)
+
+@users_bp.route('/change_password', methods=['GET', 'POST'])
+@login_required
+def change_password():
+    if request.method == 'POST':
+        old_pwd = request.form.get('old_password')
+        new_pwd = request.form.get('new_password')
+        
+        if bcrypt.check_password_hash(current_user.password, old_pwd):
+            current_user.password = bcrypt.generate_password_hash(new_pwd).decode('utf-8')
+            db.session.commit()
+            flash('เปลี่ยนรหัสผ่านสำเร็จ!', 'success')
+            return redirect(url_for('users.profile'))
+        else:
+            flash('รหัสผ่านเดิมไม่ถูกต้อง', 'danger')
+            
+    return render_template('users/change_password.html', title='เปลี่ยนรหัสผ่าน')

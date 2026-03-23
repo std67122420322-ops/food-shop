@@ -27,7 +27,7 @@ class User(db.Model, UserMixin):
         return f'<User: {self.username}>'
 
 
-# Many-to-many: Food <-> Category
+
 food_category = Table(
     'food_category',
     db.metadata,
@@ -63,3 +63,4 @@ class Food(db.Model):
 
     def __repr__(self):
         return f'<Food: {self.name}>'
+

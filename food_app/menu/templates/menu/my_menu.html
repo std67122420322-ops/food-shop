@@ -1,0 +1,51 @@
+{% for food in foods %}  <tr>
+    <td>{{ food.name }}</td> <td>{{ food.price }}</td>
+    ...
+  </tr>
+{% endfor %} ```
+
+{% extends 'core/layout.html' %}
+{% block title %}เมนูของฉัน{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1>📋 เมนูของฉัน</h1>
+        <a href="{{ url_for('menu.add_food') }}" class="btn btn-danger">➕ เพิ่มเมนูใหม่</a>
+    </div>
+    <hr>
+
+    {% if foods %}
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-danger">
+                <tr>
+                    <th>รูป</th>
+                    <th>ชื่อเมนู</th>
+                    <th>ราคา</th>
+                    <th>จัดการ</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for food in foods %} <tr>
+                    <td><img src="{{ food.img_url }}" width="50" class="rounded"></td>
+                    <td class="fw-bold">{{ food.name }}</td>
+                    <td class="text-danger">฿{{ "%.2f"|format(food.price) }}</td>
+                    <td>
+                        <a href="{{ url_for('menu.edit_food', id=food.id) }}" class="btn btn-sm btn-outline-secondary">แก้ไข</a>
+                        <form method="post" action="{{ url_for('menu.delete_food', id=food.id) }}" style="display:inline;" onsubmit="return confirm('ลบเมนู {{ food.name }} ?')">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">ลบ</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-5">
+        <p class="text-muted fs-5">🍽️ ยังไม่มีเมนูอาหาร</p>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -31,7 +31,7 @@
     {% for food in foods.items %}
       <div class="col">
         <div class="card h-100 shadow-sm border-0">
-          {# ตรวจสอบชื่อฟิลด์รูปภาพใน Model ของคุณ (img_url หรือ image_url) #}
+          
           <img src="{{ food.img_url or food.image_url }}" class="card-img-top" alt="{{ food.name }}"
                style="height:180px; object-fit:cover;"
                onerror="this.src='https://placehold.co/400x180/dc3545/white?text=🍜'">
