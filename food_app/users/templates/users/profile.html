@@ -1,24 +1,25 @@
-{% include "core/layout.html" %}
-{% block title %}โปรไฟล์{% endblock %}
+{% extends "core/layout.html" %} {% block title %}โปรไฟล์{% endblock %}
 
 {% block content %}
 <div class="container mt-3">
-  <h1>{{ title }}</h1>
+  <h1>{{ title or 'โปรไฟล์ของฉัน' }}</h1>
   <hr>
-  <div class="card mt-3 mb-3">
-    <div class="card-header"><h4>แก้ไขโปรไฟล์</h4></div>
+  <div class="card mt-3 mb-3 shadow-sm">
+    <div class="card-header bg-danger text-white"><h4>แก้ไขโปรไฟล์</h4></div>
     <div class="card-body">
-      <form method="post">
-        <div class="mb-3">
-          <label class="form-label">ชื่อจริง</label>
-          <input name="firstname" type="text" class="form-control" value="{{ user.firstname or '' }}">
+      <form method="POST"> <div class="mb-3">
+          <label class="form-label fw-bold">ชื่อจริง</label>
+          <input name="firstname" type="text" class="form-control" 
+                 value="{{ current_user.firstname or '' }}">
         </div>
         <div class="mb-3">
-          <label class="form-label">นามสกุล</label>
-          <input name="lastname" type="text" class="form-control" value="{{ user.lastname or '' }}">
+          <label class="form-label fw-bold">นามสกุล</label>
+          <input name="lastname" type="text" class="form-control" 
+                 value="{{ current_user.lastname or '' }}">
         </div>
         <hr>
-        <button type="submit" class="btn btn-outline-secondary">บันทึก</button>
+        <button type="submit" class="btn btn-danger">บันทึกข้อมูล</button>
+        <a href="{{ url_for('core.index') }}" class="btn btn-outline-secondary">ยกเลิก</a>
       </form>
     </div>
   </div>

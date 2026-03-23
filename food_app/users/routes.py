@@ -3,7 +3,7 @@ from food_app.extensions import db, bcrypt
 from food_app.models import User
 from flask_login import login_user, logout_user, current_user, login_required
 
-# กำหนด Blueprint
+
 users_bp = Blueprint('users', __name__, template_folder='templates')
 
 @users_bp.route('/register', methods=['GET', 'POST'])
@@ -18,7 +18,6 @@ def register():
             flash('รหัสผ่านไม่ตรงกัน!', 'danger')
             return redirect(url_for('users.register'))
 
-        # ตรวจสอบว่ามี Username นี้หรือยัง
         user_exists = db.session.scalar(db.select(User).where(User.username == username))
         if user_exists:
             flash('ชื่อผู้ใช้นี้ถูกใช้งานแล้ว', 'warning')
@@ -49,12 +48,20 @@ def logout():
     logout_user()
     return redirect(url_for('core.index'))
 
-# --- ส่วนที่เพิ่มเข้ามาเพื่อแก้ BuildError ---
 
-@users_bp.route('/profile')
+@users_bp.route('/profile', methods=['GET', 'POST']) 
 @login_required
 def profile():
-    # ดึงข้อมูล current_user มาแสดงในหน้าโปรไฟล์
+    if request.method == 'POST':
+        
+        current_user.firstname = request.form.get('firstname')
+        current_user.lastname = request.form.get('lastname')
+        
+        db.session.commit()
+        flash('บันทึกข้อมูลโปรไฟล์เรียบร้อยแล้ว!', 'success')
+        return redirect(url_for('users.profile'))
+        
+    
     return render_template('users/profile.html', title='โปรไฟล์ของฉัน', user=current_user)
 
 @users_bp.route('/change_password', methods=['GET', 'POST'])

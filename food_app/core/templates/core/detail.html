@@ -1,0 +1,51 @@
+{% extends 'core/layout.html' %}
+{% block title %}{{ food.name }}{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ url_for('core.index') }}" class="text-danger">หน้าแรก</a></li>
+            <li class="breadcrumb-item active">{{ food.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <img src="{{ food.img_url }}" class="img-fluid rounded shadow" alt="{{ food.name }}"
+                 style="width: 100%; max-height: 500px; object-fit: cover;"
+                 onerror="this.src='https://placehold.co/600x400/dc3545/white?text=🍜'">
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100 p-4">
+                <h1 class="fw-bold text-dark mb-3">{{ food.name }}</h1>
+                
+                <div class="mb-4">
+                    {% for category in food.categories %}
+                        <span class="badge bg-danger opacity-75 me-1 p-2">{{ category.name }}</span>
+                    {% endfor %}
+                </div>
+
+                <h2 class="text-danger fw-bold mb-4">฿{{ "{:,.2f}".format(food.price) }}</h2>
+                
+                <div class="mb-4">
+                    <h5 class="fw-bold">📄 รายละเอียดเมนู</h5>
+                    <p class="text-muted" style="white-space: pre-line;">
+                        {{ food.description or 'ไม่มีคำอธิบายเพิ่มเติมสำหรับเมนูนี้' }}
+                    </p>
+                </div>
+
+                <div class="mt-auto border-top pt-4">
+                    <p class="small text-muted mb-0">👨‍🍳 ผู้เพิ่มเมนู: <strong>{{ food.user.username }}</strong></p>
+                    <p class="small text-muted">🗓️ เพิ่มเมื่อ: {{ food.created_at.strftime('%d/%m/%Y') }}</p>
+                    
+                    <div class="d-grid gap-2">
+                        <a href="{{ url_for('core.index') }}" class="btn btn-outline-secondary">ย้อนกลับ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
