@@ -1,32 +1,79 @@
 {% extends 'core/layout.html' %}
-
 {% block title %}เข้าสู่ระบบ{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card shadow-sm border-0">
-            <div class="card-header bg-danger text-white text-center py-3">
-                <h4 class="mb-0">เข้าสู่ระบบ</h4>
-            </div>
-            <div class="card-body p-4">
-                <form method="POST">
-                    <div class="mb-3">
-                        <label class="form-label">ชื่อผู้ใช้ (Username)</label>
-                        <input name="username" type="text" class="form-control" required>
+<style>
+    /* บังคับให้พื้นหลังหน้า Login มีสีอ่อนๆ เพื่อให้ Card เด่นขึ้น */
+    body {
+        background-color: #f8f9fa !important; 
+    }
+    .login-card {
+        background-color: #ffffff !important; /* บังคับสีขาวทึบ 100% */
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border: none;
+    }
+    .login-header {
+        background-color: #dc3545; /* สีแดงตามหน้าแรกของคุณ */
+        color: white;
+        border-radius: 15px 15px 0 0;
+        padding: 20px;
+        text-center: center;
+    }
+    .form-control {
+        border-radius: 10px;
+        padding: 12px;
+        border: 1px solid #ced4da;
+    }
+    .btn-login {
+        background-color: #dc3545;
+        border: none;
+        border-radius: 10px;
+        padding: 12px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+    .btn-login:hover {
+        background-color: #c82333;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="container" style="margin-top: 80px; margin-bottom: 80px;">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            
+            <div class="card login-card">
+                <div class="login-header text-center">
+                    <h3 class="mb-0">🍜 เข้าสู่ระบบ</h3>
+                    <small>ยินดีต้อนรับกลับมา! กรุณาลงชื่อเข้าใช้</small>
+                </div>
+                
+                <div class="card-body p-4">
+                    <form method="POST">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">ชื่อผู้ใช้ (Username)</label>
+                            <input name="username" type="text" class="form-control" placeholder="กรอกชื่อผู้ใช้ของคุณ" required>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <label class="form-label fw-bold">รหัสผ่าน (Password)</label>
+                            <input name="password" type="password" class="form-control" placeholder="กรอกรหัสผ่าน" required>
+                        </div>
+                        
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-danger btn-login">เข้าสู่ระบบ</button>
+                        </div>
+                    </form>
+                    
+                    <div class="mt-4 text-center">
+                        <p class="text-muted">ยังไม่มีบัญชีผู้ใช้? 
+                            <a href="{{ url_for('users.register') }}" class="text-danger fw-bold" style="text-decoration: none;">สมัครสมาชิกฟรี</a>
+                        </p>
                     </div>
-                    <div class="mb-3">
-                        <label class="form-label">รหัสผ่าน (Password)</label>
-                        <input name="password" type="password" class="form-control" required>
-                    </div>
-                    <div class="d-grid">
-                        <button type="submit" class="btn btn-danger">Login</button>
-                    </div>
-                </form>
+                </div>
             </div>
-            <div class="card-footer text-center bg-white border-0">
-                <small>ยังไม่มีบัญชี? <a href="{{ url_for('users.register') }}" class="text-danger text-decoration-none">สมัครที่นี่</a></small>
-            </div>
+
         </div>
     </div>
 </div>

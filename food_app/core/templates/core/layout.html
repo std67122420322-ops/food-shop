@@ -5,10 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FoodShop - {% block title %}{% endblock %}</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body class="bg-light">
     
-   {% include "core/navbar.html" %}
+    <style>
+        body {
+            background-color: #f4f6f9 !important;
+            font-family: 'Sarabun', sans-serif;
+        }
+        .navbar {
+            background-color: #dc3545 !important; /* สีแดงหลัก */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .navbar .nav-link, .navbar .navbar-brand {
+            color: white !important;
+        }
+
+        .btn-login-nav {
+            background-color: white !important;
+            color: #dc3545 !important;
+            border-radius: 20px;
+            padding: 5px 18px;
+            font-weight: bold;
+            border: none;
+            transition: 0.3s;
+        }
+
+        .btn-login-nav:hover {
+            background-color: #ffebee !important;
+            transform: scale(1.05);
+        }
+
+        .card {
+            background-color: #ffffff !important;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+<body>
+    
+    {% include "core/navbar.html" %}
 
     <div class="container mt-4">
         
